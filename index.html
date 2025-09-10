@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio de Ebooks - Anderson Oliveira</title>
+<link rel="shortcut icon" href="Double-J-Design-Ravenna-3d-Book.256.png" type="image/x-icon">
+<style>
+    /* ===== Importando fonte ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    /* ===== Reset ===== */
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+        font-family: 'Orbitron', sans-serif;
+        background: #0d0d0d;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    /* ===== Fundo animado ===== */
+    body::before {
+        content: '';
+        position: fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: radial-gradient(circle at 20% 20%, #00f0ff, transparent 50%),
+                    radial-gradient(circle at 80% 80%, #ff00ff, transparent 50%);
+        background-size: 200% 200%;
+        animation: moveBg 10s linear infinite;
+        z-index: -1;
+    }
+
+    @keyframes moveBg {
+        0% {background-position: 0% 0%, 100% 100%;}
+        50% {background-position: 100% 100%, 0% 0%;}
+        100% {background-position: 0% 0%, 100% 100%;}
+    }
+
+    /* ===== Header ===== */
+    header {
+        background: linear-gradient(90deg, #001f3f, #005f99);
+        padding: 80px 20px 40px 20px;
+        text-align: center;
+        position: relative;
+        border-bottom: 2px solid #00ffff;
+        
+    }
+    header img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 4px solid #00ffff;
+        object-fit: cover;
+        position: absolute;
+        top: -70px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 20px #00ffff;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% {box-shadow: 0 0 10px #00ffff;}
+        50% {box-shadow: 0 0 25px #00ffff;}
+        100% {box-shadow: 0 0 10px #00ffff;}
+    }
+    header h1 {
+        margin-top: 80px;
+        font-size: 2.5rem;
+        color: #00ffff;
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+    }
+    header p {
+        margin-top: 10px;
+        font-size: 1rem;
+        color: #a0f0ff;
+    }
+
+    .foto{
+         margin-top: 80px;
+    }
+
+    /* ===== Portfólio ===== */
+    .portfolio {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 60px 20px 40px 20px;
+        gap: 30px;
+    }
+
+    /* ===== Cards neon ===== */
+    .card {
+        background: #111;
+        width: 280px;
+        border-radius: 15px;
+        border: 2px solid #00ffff;
+        box-shadow: 0 0 15px #00ffff;
+        text-align: center;
+        padding: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    .card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(60deg, #00ffff, #ff00ff, #00ffff);
+        animation: rotateBorder 4s linear infinite;
+        z-index: 0;
+    }
+    @keyframes rotateBorder {
+        0% {transform: rotate(0deg);}
+        100% {transform: rotate(360deg);}
+    }
+    .card img {
+        width: 100%;
+        border-radius: 10px;
+        position: relative;
+        z-index: 1;
+        transition: transform 0.3s ease;
+    }
+    .card img:hover {
+        transform: scale(1.05);
+    }
+    .card h3 {
+        margin: 15px 0 10px 0;
+        color: #00ffff;
+        font-size: 1.3rem;
+        position: relative;
+        z-index: 1;
+    }
+    .card p {
+        font-size: 0.9rem;
+        color: #a0f0ff;
+        height: 70px;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+    }
+    .card a {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 12px 20px;
+        background: #00ffff;
+        color: #111;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s ease, color 0.3s ease;
+        position: relative;
+        z-index: 1;
+    }
+    .card a:hover {
+        background: #ff00ff;
+        color: #fff;
+    }
+
+    /* ===== Entrada animada dos cards ===== */
+    .card {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img class="foto" src="imagem-foto-minha.jpg" alt="Foto de Anderson Oliveira">
+    <h1>Anderson Oliveira - Meus Ebooks</h1>
+    <p>Confira meus ebooks e escolha o que deseja comprar!</p>
+</header>
+
+<div class="portfolio">
+    <div class="card">
+        <img src="../Imagem-20-formas.jpg" alt="20 Formas de Melhorar Seu Hábito">
+        <h3>20 Formas de Melhorar Seu Hábito</h3>
+        <p>Transforme sua vida adotando 20 hábitos poderosos. Aprenda estratégias práticas para aumentar sua disciplina, produtividade e bem-estar!</p>
+        <a href="index2.html">Comprar</a>
+    </div>
+    
+    <div class="card">
+        <img src="Imagem-30-formas.jpg" alt="30 Formas de Emagrecer e Definir Corpo">
+        <h3>30 Formas de Emagrecer e Definir Seu Corpo</h3>
+        <p>Descubra 30 métodos práticos e eficazes para emagrecer, definir seu corpo e transformar sua saúde.</p>
+        <a href="index2.html">Comprar</a>
+    </div>
+    
+    <div class="card">
+        <img src="../imagem-hipertrofia.jpg" alt="Transforme Corpo - Hipertrofia">
+        <h3>Transforme Seu Corpo: Hipertrofia Máxima</h3>
+        <p>Aprenda técnicas comprovadas para ganhar massa muscular e hipertrofia máxima. Estratégias detalhadas para transformar seu corpo!</p>
+        <a href="index2.html">Comprar</a>
+    </div>
+    
+    <div class="card">
+        <img src="../imagem-30-receitas.jpg" alt="30 Receitas Proteicas">
+        <h3>30 Receitas Proteicas para o Seu Cutting</h3>
+        <p>Descubra 30 receitas deliciosas e proteicas para o seu cutting. Opções práticas e saudáveis para alcançar seu corpo dos sonhos!</p>
+        <a href="index2.html">Comprar</a>
+    </div>
+</div>
+
+<script>
+    // Animação de entrada dos cards
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.style.opacity = 1;
+            card.style.transform = 'translateY(0)';
+        }, index * 150);
+    });
+</script>
+
+</body>
+</html>
