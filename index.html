@@ -3,219 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfólio de Ebooks - Anderson Oliveira</title>
-<link rel="shortcut icon" href="Double-J-Design-Ravenna-3d-Book.256.png" type="image/x-icon">
+<title>Anderson E-books Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 <style>
-    /* ===== Importando fonte ===== */
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Roboto', sans-serif; background:#0c0c0c; color:#fff; overflow-x:hidden; }
 
-    /* ===== Reset ===== */
-    * {margin:0; padding:0; box-sizing:border-box;}
-    body {
-        font-family: 'Orbitron', sans-serif;
-        background: #0d0d0d;
-        color: #fff;
-        overflow-x: hidden;
-    }
+/* Fundo gradiente animado + partículas */
+body::before {
+  content:"";
+  position:fixed; width:100%; height:100%; top:0; left:0;
+  background: linear-gradient(-45deg, #0ff, #00f, #f0f, #0f0);
+  background-size: 400% 400%;
+  z-index:-2;
+  animation: gradientBG 20s ease infinite;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+#particles-js { position:fixed; width:100%; height:100%; z-index:-1; }
 
-    /* ===== Fundo animado ===== */
-    body::before {
-        content: '';
-        position: fixed;
-        top:0; left:0;
-        width:100%; height:100%;
-        background: radial-gradient(circle at 20% 20%, #00f0ff, transparent 50%),
-                    radial-gradient(circle at 80% 80%, #ff00ff, transparent 50%);
-        background-size: 200% 200%;
-        animation: moveBg 10s linear infinite;
-        z-index: -1;
-    }
+/* Header */
+header { text-align:center; padding:80px 20px; position:relative; }
+header img { width:200px; height:200px; border-radius:50%; border:5px solid #0ff;
+  box-shadow:0 0 30px #0ff,0 0 60px #0ff; margin-bottom:20px; animation: halo 3s infinite alternate; }
+@keyframes halo { 0% {box-shadow:0 0 30px #0ff,0 0 60px #0ff,0 0 100px #0ff;} 50%{box-shadow:0 0 50px #0ff,0 0 100px #0ff,0 0 150px #0ff;} 100%{box-shadow:0 0 30px #0ff,0 0 60px #0ff,0 0 100px #0ff;} }
+header h1 { font-size:3em; color:#0ff; text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff; animation: neon 1.5s ease-in-out infinite alternate; }
+@keyframes neon { from {text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff;} to {text-shadow:0 0 20px #0ff,0 0 40px #0ff,0 0 60px #0ff;} }
+header p { font-size:1.3em; color:#0ff; margin-top:15px; text-shadow:0 0 5px #0ff; }
 
-    @keyframes moveBg {
-        0% {background-position: 0% 0%, 100% 100%;}
-        50% {background-position: 100% 100%, 0% 0%;}
-        100% {background-position: 0% 0%, 100% 100%;}
-    }
+/* Seções */
+section { padding:60px 20px; max-width:1200px; margin:auto; border-radius:15px; margin-bottom:30px;
+opacity:0; transform:translateY(50px); transition: all 1s ease; position:relative; overflow:hidden; }
+section.visible { opacity:1; transform:translateY(0); }
+section h2 { text-align:center; font-size:2.5em; margin-bottom:40px; text-shadow:0 0 15px #fff; }
 
-    /* ===== Header ===== */
-    header {
-        background: linear-gradient(90deg, #001f3f, #005f99);
-        padding: 80px 20px 40px 20px;
-        text-align: center;
-        position: relative;
-        border-bottom: 2px solid #00ffff;
-        
-    }
-    header img {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        border: 4px solid #00ffff;
-        object-fit: cover;
-        position: absolute;
-        top: -70px;
-        left: 50%;
-        transform: translateX(-50%);
-        box-shadow: 0 0 20px #00ffff;
-        animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-        0% {box-shadow: 0 0 10px #00ffff;}
-        50% {box-shadow: 0 0 25px #00ffff;}
-        100% {box-shadow: 0 0 10px #00ffff;}
-    }
-    header h1 {
-        margin-top: 80px;
-        font-size: 2.5rem;
-        color: #00ffff;
-        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
-    }
-    header p {
-        margin-top: 10px;
-        font-size: 1rem;
-        color: #a0f0ff;
-    }
+/* Cards */
+.cards { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; }
+.card { background:rgba(0,0,0,0.85); border-radius:15px; width:250px; text-align:center; padding:20px; border:2px solid #0ff;
+transition: all 0.5s ease; cursor:pointer; position:relative; overflow:hidden; }
+.card::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; border-radius:15px;
+background: linear-gradient(45deg, #0ff,#f0f,#00f,#0f0); background-size: 400% 400%; z-index:-1; opacity:0; transition: opacity 0.5s; animation: glow 6s linear infinite; }
+.card:hover::before { opacity:0.5; }
+@keyframes glow { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+.card img { width:100%; border-radius:10px; margin-bottom:15px; transition: transform 0.3s; }
+.card:hover img { transform: scale(1.05); }
+.card h3 { margin:10px 0 5px 0; font-size:1.2em; color:#fff; }
+.card p { font-size:0.9em; color:#ccc; height:60px; }
+.card .price { font-size:1.2em; font-weight:bold; margin-top:10px; }
 
-    .foto{
-         margin-top: 80px;
-    }
+/* Botões neon */
+.card a { display:inline-block; margin-top:10px; padding:10px 15px; border-radius:8px; text-decoration:none; color:#000;
+background:#0ff; box-shadow:0 0 10px #0ff,0 0 20px #0ff; transition: all 0.3s ease; position:relative; overflow:hidden; }
+.card a::before { content:""; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(120deg,#0ff,#00f,#0ff); transition:0.5s; transform: skewX(-20deg); }
+.card a:hover::before { left:100%; }
+.card a:hover { transform: scale(1.1); box-shadow:0 0 20px #0ff,0 0 40px #0ff; }
 
-    /* ===== Portfólio ===== */
-    .portfolio {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 60px 20px 40px 20px;
-        gap: 30px;
-    }
+/* Footer */
+footer { text-align:center; padding:30px 20px; background:#111; color:#aaa; font-size:0.9em; }
 
-    /* ===== Cards neon ===== */
-    .card {
-        background: #111;
-        width: 280px;
-        border-radius: 15px;
-        border: 2px solid #00ffff;
-        box-shadow: 0 0 15px #00ffff;
-        text-align: center;
-        padding: 20px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        cursor: pointer;
-        position: relative;
-        overflow: hidden;
-    }
-    .card::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(60deg, #00ffff, #ff00ff, #00ffff);
-        animation: rotateBorder 4s linear infinite;
-        z-index: 0;
-    }
-    @keyframes rotateBorder {
-        0% {transform: rotate(0deg);}
-        100% {transform: rotate(360deg);}
-    }
-    .card img {
-        width: 100%;
-        border-radius: 10px;
-        position: relative;
-        z-index: 1;
-        transition: transform 0.3s ease;
-    }
-    .card img:hover {
-        transform: scale(1.05);
-    }
-    .card h3 {
-        margin: 15px 0 10px 0;
-        color: #00ffff;
-        font-size: 1.3rem;
-        position: relative;
-        z-index: 1;
-    }
-    .card p {
-        font-size: 0.9rem;
-        color: #a0f0ff;
-        height: 70px;
-        overflow: hidden;
-        position: relative;
-        z-index: 1;
-    }
-    .card a {
-        display: inline-block;
-        margin-top: 15px;
-        padding: 12px 20px;
-        background: #00ffff;
-        color: #111;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: bold;
-        transition: background 0.3s ease, color 0.3s ease;
-        position: relative;
-        z-index: 1;
-    }
-    .card a:hover {
-        background: #ff00ff;
-        color: #fff;
-    }
+/* Responsivo */
+@media(max-width:768px){ .cards{ flex-direction:column; align-items:center; } }
 
-    /* ===== Entrada animada dos cards ===== */
-    .card {
-        opacity: 0;
-        transform: translateY(30px);
-    }
+/* Cores por Seção */
+#saude-fitness{border-left:5px solid #00f;background:#0a0a0a;} #saude-fitness h2{color:#00f;}
+#produtividade{border-left:5px solid #0f0;background:#0b0b0b;} #produtividade h2{color:#0f0;}
+#programacao{border-left:5px solid #f0f;background:#0c0c0c;} #programacao h2{color:#f0f;}
+#educacao{border-left:5px solid #ff0;background:#0d0d0d;} #educacao h2{color:#ff0;}
 </style>
 </head>
 <body>
 
+<div id="particles-js"></div>
+
 <header>
-    <img class="foto" src="imagem-foto-minha.jpg" alt="Foto de Anderson Oliveira">
-    <h1>Anderson Oliveira - Meus Ebooks</h1>
-    <p>Confira meus ebooks e escolha o que deseja comprar!</p>
+<img src="imagem-foto-minha.jpg" alt="Anderson Oliveira">
+<h1>Anderson E-books</h1>
+<h1>Transforme Sua Vida com Meus E-books!</h1>
+<p>Saúde, Produtividade, Programação e Aprendizado em um só lugar!</p>
 </header>
 
-<div class="portfolio">
-    <div class="card">
-        <img src="../Imagem-20-formas.jpg" alt="20 Formas de Melhorar Seu Hábito">
-        <h3>20 Formas de Melhorar Seu Hábito</h3>
-        <p>Transforme sua vida adotando 20 hábitos poderosos. Aprenda estratégias práticas para aumentar sua disciplina, produtividade e bem-estar!</p>
-        <a href="index2.html">Comprar</a>
-    </div>
-    
-    <div class="card">
-        <img src="Imagem-30-formas.jpg" alt="30 Formas de Emagrecer e Definir Corpo">
-        <h3>30 Formas de Emagrecer e Definir Seu Corpo</h3>
-        <p>Descubra 30 métodos práticos e eficazes para emagrecer, definir seu corpo e transformar sua saúde.</p>
-        <a href="index2.html">Comprar</a>
-    </div>
-    
-    <div class="card">
-        <img src="../imagem-hipertrofia.jpg" alt="Transforme Corpo - Hipertrofia">
-        <h3>Transforme Seu Corpo: Hipertrofia Máxima</h3>
-        <p>Aprenda técnicas comprovadas para ganhar massa muscular e hipertrofia máxima. Estratégias detalhadas para transformar seu corpo!</p>
-        <a href="index2.html">Comprar</a>
-    </div>
-    
-    <div class="card">
-        <img src="../imagem-30-receitas.jpg" alt="30 Receitas Proteicas">
-        <h3>30 Receitas Proteicas para o Seu Cutting</h3>
-        <p>Descubra 30 receitas deliciosas e proteicas para o seu cutting. Opções práticas e saudáveis para alcançar seu corpo dos sonhos!</p>
-        <a href="index2.html">Comprar</a>
-    </div>
+<section id="saude-fitness">
+<h2>Saúde e Fitness</h2>
+<div class="cards">
+<div class="card">
+<img src="Imagem do WhatsApp de 2025-09-11 à(s) 13.12.49_3d2a9def.jpg" alt="20 Formas" width="200" height="150">
+<h3>30 FORMAS de Emagrecer e Definir Seu Corpo: O Guia Definitivo!</h3>
+<p>Descubra estratégias práticas e eficazes para perder gordura e conquistar o corpo que sempre quis.</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK1" target="_blank">Comprar</a>
+</div>
+<div class="card">
+<img src="foto-treino.jpg" alt="Treino">
+<h3>Transforme Seu Corpo: Guia Essencial para Hipertrofia Máxima</h3>
+<p>Passo a passo completo para ganhar músculos de forma rápida, segura e eficiente..</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK2" target="_blank">Comprar</a>
+</div>
+<div class="card">
+<img src="Imagem do WhatsApp de 2025-09-11 à(s) 12.25.10_2743f4f9.jpg" alt="Dieta">
+<h3>30 Receitas Proteicas para o Seu Cutting</h3>
+<p>Receitas deliciosas e nutritivas que ajudam você a manter a massa magra enquanto reduz gordura.</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK3" target="_blank">Comprar</a>
+</div>
+</div>
+</section>
+
+<section id="produtividade">
+<h2>Desenvolvimento Pessoal / Produtividade</h2>
+<div class="cards">
+<div class="card">
+<img src="Gemini_Generated_Image_l6d7bhl6d7bhl6d7.png" alt="Hábitos">
+<h3>20 Formas de Transformar Seus Hábitos e Sua Vida</h3>
+<p>Aprenda técnicas simples para criar hábitos poderosos e alcançar resultados duradouros.</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK4" target="_blank">Comprar</a>
+</div>
+<div class="card">
+    <img src="faça uma capa de e-book BONITO, atrativa em portugues com o tema 'Técnicas de Estudo e Memorização' EM PORTUGUES e bem feito, sem nenhum erro de escrita.jpg" alt="Novo E-book">
+    <h3>Técnicas de Estudo e Memorização</h3>
+    <p>Métodos comprovados para estudar melhor, memorizar rápido e aprender de forma inteligente.</p>
+    <div class="price">R$29,90</div>
+    <a href="LINK_KIWIFY_EBOOK_NOVO" target="_blank">Comprar</a>
 </div>
 
-<script>
-    // Animação de entrada dos cards
-    const cards = document.querySelectorAll('.card');
-    cards.forEach((card, index) => {
-        setTimeout(() => {
-            card.style.opacity = 1;
-            card.style.transform = 'translateY(0)';
-        }, index * 150);
-    });
-</script>
+<div class="card">
+<img src="Gemini_Generated_Image_s1lgbts1lgbts1lg.png" alt="Rotina">
+<h3>Domine Seu Tempo, Conquiste Seus Sonhos</h3>
+<p>Organize sua rotina, maximize sua produtividade e alcance seus objetivos com foco total.</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK5" target="_blank">Comprar</a>
+</div>
+</div>
+</section>
 
+<section id="programacao">
+<h2>Programação e Tecnologia</h2>
+<div class="cards">
+<div class="card">
+<img src="Gemini_Generated_Image_26f7v426f7v426f7.png" alt="HTML e CSS">
+<h3>HTML Completo: Do Iniciante ao Profissional</h3>
+<p>Aprenda a criar sites incríveis, do básico ao avançado, com HTML de forma prática e objetiva.</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK6" target="_blank">Comprar</a>
+</div>
+<div class="card">
+<img src="Gemini_Generated_Image_7f558z7f558z7f55.png" alt="Templates">
+<h3>CSS Completo: Do Iniciante ao Avançado</h3>
+<p>Domine a arte do design web, estilizando páginas com criatividade e profissionalismo.</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK7" target="_blank">Comprar</a>
+</div>
+</div>
+</section>
+
+<section id="educacao">
+<h2>Educação / Aprendizado</h2>
+<div class="cards">
+<div class="card">
+<img src="Gemini_Generated_Image_y6rtx3y6rtx3y6rt.png" alt="Aprendizado">
+<h3>Planos de Estudos Semanais</h3>
+<p>Estruture seu aprendizado de forma eficiente e alcance resultados consistentes todos os dias.</p>
+<div class="price">R$29,90</div>
+<a href="LINK_KIWIFY_EBOOK8" target="_blank">Comprar</a>
+</div>
+</div>
+</section>
+
+<footer>
+<p>📞 Precisa de ajuda? <a href="https://wa.me/5585999452500?text=Olá,%20quero%20comprar%20o%20e-book!
+" target="_blank" style="color:#0ff;">Fale comigo no WhatsApp</a></p>
+<p>© 2025 Anderson E-books. Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+// Partículas neon
+particlesJS('particles-js',{
+"particles":{"number":{"value":80,"density":{"enable":true,"value_area":800}},
+"color":{"value":["#0ff","#00f","#f0f","#0f0","#ff0"]},"shape":{"type":"circle"},
+"opacity":{"value":0.8,"random":true},"size":{"value":3,"random":true},
+"line_linked":{"enable":true,"distance":150,"color":"#0ff","opacity":0.3,"width":1},
+"move":{"enable":true,"speed":3,"direction":"none","random":true,"straight":false,"out_mode":"out"}},
+"interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"grab"},"onclick":{"enable":true,"mode":"push"}},
+"modes":{"grab":{"distance":140,"line_linked":{"opacity":0.5}},"push":{"particles_nb":4}}}
+});
+
+// Fade-in seções ao scroll
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); } });
+},{ threshold:0.1 });
+sections.forEach(section => observer.observe(section));
+</script>
 </body>
 </html>
