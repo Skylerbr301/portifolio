@@ -1,201 +1,789 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anderson E-books Premium</title>
-<link rel="shortcut icon" href="Double-J-Design-Ravenna-3d-Book.256.png" type="image/x-icon">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* Reset */
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family: 'Roboto', sans-serif; background:#0c0c0c; color:#fff; overflow-x:hidden; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anderson E-books Premium</title>
 
-/* Fundo gradiente animado + partículas */
-body::before {
-  content:"";
-  position:fixed; width:100%; height:100%; top:0; left:0;
-  background: linear-gradient(-45deg, #0ff, #00f, #f0f, #0f0);
-  background-size: 400% 400%;
-  z-index:-2;
-  animation: gradientBG 20s ease infinite;
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Particles (visual) -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+
+  <style>
+    :root{
+      --bg-1: #071028;
+      --glass: rgba(255,255,255,0.04);
+      --card-glow: rgba(0,210,255,0.12);
+      --accent: #00d4ff;
+      --neon: #00f0ff;
+      --muted: rgba(255,255,255,0.75);
+      --max-w: 1280px;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(120deg,#041021 0%, #061826 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* particles canvas */
+    #particles-js{position:fixed;inset:0;z-index:-3;opacity:.6}
+
+    /* animated gradient overlay (subtle) */
+    .bg-animation{
+      position:fixed;inset:0;z-index:-2;opacity:.12;background:linear-gradient(45deg, #00d4ff, #8b5cf6, #ff7ab6);
+      background-size:600% 600%;animation:moveBG 18s linear infinite;
+      mix-blend-mode:screen;
+    }
+    @keyframes moveBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    /* top nav */
+    header.topbar{
+      position:sticky;top:0;z-index:1000;background:rgba(2,6,12,0.45);backdrop-filter:blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .nav-wrap{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,0.06);object-fit:cover}
+    .brand h1{font-size:18px;font-weight:800;color:var(--neon);letter-spacing:0.4px}
+    /* desktop nav */
+    nav.desktop{display:flex;gap:10px;align-items:center}
+    nav.desktop a{color:var(--neon);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:8px;transition:all .18s}
+    nav.desktop a:hover, nav.desktop a.active{background:linear-gradient(90deg,var(--neon),#66f);color:#001;box-shadow:0 8px 18px rgba(0,200,255,0.06)}
+    /* hamburger for mobile */
+    .hamburger{display:none;cursor:pointer;padding:8px;border-radius:8px}
+    .hamburger .bar{width:28px;height:2px;background:var(--neon);display:block;margin:6px 0;transition:all .22s}
+
+    /* hero */
+    .hero{max-width:var(--max-w);margin:18px auto;padding:36px 18px;text-align:center}
+    .avatar{width:132px;height:132px;border-radius:50%;overflow:hidden;margin:0 auto;border:5px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+    .hero h2{font-size:28px;color:var(--neon);margin-top:12px}
+    .hero p{color:var(--muted);margin-top:8px;font-size:14px;max-width:880px;margin-left:auto;margin-right:auto}
+
+    main{max-width:var(--max-w);margin:18px auto;padding:0 16px}
+
+    /* section basics */
+    section.section{margin:28px 0;padding:22px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);box-shadow:0 10px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+    .section-head{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
+    .section-head .icon{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);font-size:26px;color:var(--neon);box-shadow:0 6px 24px rgba(0,200,255,0.04)}
+    .section-head h3{font-size:20px;letter-spacing:.3px}
+    .section-head p.lead{color:var(--muted);font-size:13px;text-align:center;max-width:920px}
+
+    /* cards container: desktop grid; mobile horizontal row snap */
+    .cards{
+      display:grid;
+      gap:18px;
+      align-items:start;
+      justify-items:center;
+      padding-bottom:8px;
+    }
+    @media(min-width:1200px){ .cards{grid-template-columns:repeat(4,1fr)} }
+    @media(min-width:900px) and (max-width:1199px){ .cards{grid-template-columns:repeat(3,1fr)} }
+    @media(min-width:600px) and (max-width:899px){ .cards{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:599px){
+      .cards{grid-auto-flow:column;grid-auto-columns:minmax(240px,80vw);overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 6px}
+      .cards::-webkit-scrollbar{height:8px} .cards::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--neon),#66f);border-radius:10px}
+    }
+
+    /* card style */
+    .card{
+      width:100%;
+      max-width:320px;
+      min-height:220px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.04);display:flex;flex-direction:column;gap:10px;justify-content:space-between;
+      box-shadow:0 12px 30px rgba(2,6,23,0.6);transition:transform .36s cubic-bezier(.2,.9,.3,1), box-shadow .36s;
+      position:relative;overflow:hidden;scroll-snap-align:center;
+      transform:translateY(16px) scale(.98);opacity:0;
+    }
+    .card.visible{transform:none;opacity:1;animation:cardPop .6s cubic-bezier(.2,.9,.3,1) forwards}
+    @keyframes cardPop{0%{transform:translateY(18px) scale(.98);opacity:0}100%{transform:none;opacity:1}}
+    .card:hover{transform:translateY(-8px) scale(1.02) rotate(-0.6deg);box-shadow:0 30px 60px rgba(0,200,255,0.06)}
+    .cover{
+      height:110px;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);display:flex;align-items:center;justify-content:center;font-weight:700;color:rgba(255,255,255,0.95)
+    }
+    .title{font-size:15px;font-weight:700}
+    .desc{font-size:13px;color:var(--muted);min-height:46px}
+    .card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .btn-buy{background:linear-gradient(90deg,var(--neon),#66f);color:#001;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(0,200,255,0.06)}
+    .price{font-weight:800;color:#fff}
+
+    /* shimmer button effect */
+    .btn-buy::after{
+      content:"";position:absolute;left:-60%;top:0;height:100%;width:60%;transform:skewX(-20deg);background:linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.2), rgba(255,255,255,0.08));transition:left .6s ease;
+      border-radius:10px;opacity:0.8;
+    }
+    .card .btn-buy-wrap{position:relative;display:inline-block}
+    .card .btn-buy-wrap:hover .btn-buy::after{left:120%}
+
+    /* footer */
+    footer{max-width:var(--max-w);margin:26px auto;padding:20px 16px;text-align:center;color:rgba(255,255,255,0.75)}
+    .socials{display:flex;gap:12px;justify-content:center;margin-top:10px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);transition:transform .18s}
+    .socials a i{font-size:18px;color:var(--neon)}
+    .socials a:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+
+    /* whatsapp floating */
+    .wa{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#25D366,#128C7E);box-shadow:0 12px 36px rgba(0,0,0,0.6);z-index:1200}
+    .wa .pulse{position:absolute;inset:-6px;border-radius:50%;background:rgba(37,211,102,0.12);animation:pulse 2s infinite}
+    @keyframes pulse{0%{transform:scale(.9);opacity:.6}50%{transform:scale(1.15);opacity:.18}100%{transform:scale(.9);opacity:.6}}
+
+    /* responsive tweaks */
+    @media(max-width:880px){ .brand h1{font-size:16px} .hero h2{font-size:22px} }
+    @media(max-width:560px){ .hero p{font-size:13px} .section-head .icon{width:54px;height:54px;font-size:22px} nav.desktop{display:none} .hamburger{display:block} }
+
+    /* small accessibility */
+    .card:focus{outline:3px solid rgba(0,200,255,0.14);outline-offset:4px}
+
+  
+/* --- Neon pulsante para avatar --- */
+.avatar {
+  border: 5px solid rgba(0,255,255,0.3);
+  box-shadow: 0 0 20px rgba(0,255,255,0.5), 0 0 40px rgba(0,255,255,0.3);
+  animation: neonPulse 2.5s ease-in-out infinite alternate;
 }
-@keyframes gradientBG { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
-#particles-js { position:fixed; width:100%; height:100%; z-index:-1; }
 
-/* Header */
-header { text-align:center; padding:80px 20px; position:relative; }
-header img { width:200px; height:200px; border-radius:50%; border:5px solid #0ff;
-  box-shadow:0 0 30px #0ff,0 0 60px #0ff; margin-bottom:20px; animation: halo 3s infinite alternate; }
-@keyframes halo { 0% {box-shadow:0 0 30px #0ff,0 0 60px #0ff,0 0 100px #0ff;} 50%{box-shadow:0 0 50px #0ff,0 0 100px #0ff,0 0 150px #0ff;} 100%{box-shadow:0 0 30px #0ff,0 0 60px #0ff,0 0 100px #0ff;} }
-header h1 { font-size:3em; color:#0ff; text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff; animation: neon 1.5s ease-in-out infinite alternate; }
-@keyframes neon { from {text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff;} to {text-shadow:0 0 20px #0ff,0 0 40px #0ff,0 0 60px #0ff;} }
-header p { font-size:1.3em; color:#0ff; margin-top:15px; text-shadow:0 0 5px #0ff; }
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 15px rgba(0,255,255,0.4), 0 0 30px rgba(0,255,255,0.2); }
+  50% { box-shadow: 0 0 25px rgba(0,255,255,0.6), 0 0 50px rgba(0,255,255,0.35); }
+  100% { box-shadow: 0 0 15px rgba(0,255,255,0.4), 0 0 30px rgba(0,255,255,0.2); }
+}
 
-/* Seções */
-section { padding:60px 20px; max-width:1200px; margin:auto; border-radius:15px; margin-bottom:30px;
-opacity:0; transform:translateY(50px); transition: all 1s ease; position:relative; overflow:hidden; }
-section.visible { opacity:1; transform:translateY(0); }
-section h2 { text-align:center; font-size:2.5em; margin-bottom:40px; text-shadow:0 0 15px #fff; }
+/* --- Neon pulsante para títulos e hero --- */
+.hero h2, .section-head h3 {
+  color: #00f0ff;
+  text-shadow: 0 0 6px #00f0ff, 0 0 12px #00d4ff, 0 0 18px #00d4ff, 0 0 24px #00d4ff;
+  animation: neonText 2s ease-in-out infinite alternate;
+}
 
-/* Cards */
-.cards { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; }
-.card { background:rgba(0,0,0,0.85); border-radius:15px; width:250px; text-align:center; padding:20px; border:2px solid #0ff;
-transition: all 0.5s ease; cursor:pointer; position:relative; overflow:hidden; }
-.card::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; border-radius:15px;
-background: linear-gradient(45deg, #0ff,#f0f,#00f,#0f0); background-size: 400% 400%; z-index:-1; opacity:0; transition: opacity 0.5s; animation: glow 6s linear infinite; }
-.card:hover::before { opacity:0.5; }
-@keyframes glow { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
-.card img { width:100%; border-radius:10px; margin-bottom:15px; transition: transform 0.3s; }
-.card:hover img { transform: scale(1.05); }
-.card h3 { margin:10px 0 5px 0; font-size:1.2em; color:#fff; }
-.card p { font-size:0.9em; color:#ccc; height:60px; }
-.card .price { font-size:1.2em; font-weight:bold; margin-top:10px; }
+@keyframes neonText {
+  0% { text-shadow: 0 0 4px #00f0ff, 0 0 8px #00d4ff; }
+  50% { text-shadow: 0 0 8px #00f0ff, 0 0 16px #00d4ff; }
+  100% { text-shadow: 0 0 4px #00f0ff, 0 0 8px #00d4ff; }
+}
 
-/* Botões neon */
-.card a { display:inline-block; margin-top:10px; padding:10px 15px; border-radius:8px; text-decoration:none; color:#000;
-background:#0ff; box-shadow:0 0 10px #0ff,0 0 20px #0ff; transition: all 0.3s ease; position:relative; overflow:hidden; }
-.card a::before { content:""; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(120deg,#0ff,#00f,#0ff); transition:0.5s; transform: skewX(-20deg); }
-.card a:hover::before { left:100%; }
-.card a:hover { transform: scale(1.1); box-shadow:0 0 20px #0ff,0 0 40px #0ff; }
+/* --- Neon pulsante nos botões --- */
+.btn-buy {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #00f0ff, #66f);
+  color: #001;
+  box-shadow: 0 0 8px #00f0ff, 0 0 16px #00d4ff, 0 0 24px #00d4ff;
+  animation: neonButton 2.2s ease-in-out infinite alternate;
+}
 
-/* Footer */
-footer { text-align:center; padding:30px 20px; background:#111; color:#aaa; font-size:0.9em; }
+@keyframes neonButton {
+  0% { box-shadow: 0 0 6px #00f0ff, 0 0 12px #00d4ff, 0 0 20px #00d4ff; }
+  50% { box-shadow: 0 0 12px #00f0ff, 0 0 24px #00d4ff, 0 0 40px #00d4ff; }
+  100% { box-shadow: 0 0 6px #00f0ff, 0 0 12px #00d4ff, 0 0 20px #00d4ff; }
+}
 
-/* Responsivo */
-@media(max-width:768px){ .cards{ flex-direction:column; align-items:center; } }
+/* --- Neon nos preços e centralização --- */
+.price {
+  font-weight: 800;
+  color: #00f0ff;
+  text-shadow: 0 0 6px #00f0ff, 0 0 12px #00d4ff, 0 0 18px #00d4ff;
+  margin-top: 6px;
+  text-align: center;
+  display: block;
+}
 
-/* Cores por Seção */
-#saude-fitness{border-left:5px solid #00f;background:#0a0a0a;} #saude-fitness h2{color:#00f;}
-#produtividade{border-left:5px solid #0f0;background:#0b0b0b;} #produtividade h2{color:#0f0;}
-#programacao{border-left:5px solid #f0f;background:#0c0c0c;} #programacao h2{color:#f0f;}
-#educacao{border-left:5px solid #ff0;background:#0d0d0d;} #educacao h2{color:#ff0;}
-</style>
+/* --- Centralizar meta (botão + preço) --- */
+.card .meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Neon menu links */
+nav.desktop a {
+  color: var(--neon);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all .18s;
+  text-shadow: 0 0 4px #00f0ff, 0 0 8px #00f0ff, 0 0 12px #00f0ff, 0 0 18px #00d4ff;
+  animation: neonPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% { text-shadow: 0 0 4px #00f0ff, 0 0 8px #00f0ff, 0 0 12px #00f0ff, 0 0 18px #00d4ff; }
+  50% { text-shadow: 0 0 8px #00f0ff, 0 0 16px #00f0ff, 0 0 24px #00f0ff, 0 0 36px #00d4ff; }
+}
+
+/* Neon hover effect (opcional) */
+nav.desktop a:hover, nav.desktop a.active {
+  background: linear-gradient(90deg, var(--neon), #66f);
+  color: #001;
+  box-shadow: 0 0 12px #00f0ff, 0 0 24px #00f0ff, 0 0 36px #00d4ff, 0 0 48px #66f;
+}
+
+.foto-neon {
+  border-radius: 50%; /* deixa a foto redonda */
+  border: 4px solid #00f0ff; /* borda base neon */
+  box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 30px #00d4ff, 0 0 40px #66f;
+  animation: neonPulseFoto 2.5s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+
+.foto-neon:hover {
+  transform: scale(1.05); /* efeito de leve zoom ao passar o mouse */
+}
+
+@keyframes neonPulseFoto {
+  0%, 100% {
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 30px #00d4ff, 0 0 40px #66f;
+  }
+  50% {
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #00f0ff, 0 0 60px #00d4ff, 0 0 80px #66f;
+  }
+}
+
+  </style>
 </head>
 <body>
 
-<div id="particles-js"></div>
+  <div id="particles-js"></div>
+  <div class="bg-animation" aria-hidden="true"></div>
 
-<header>
-<img src="imagem-foto-minha.jpg" alt="Anderson Oliveira">
-<h1>Anderson E-books</h1>
-<h1>Transforme Sua Vida com Meus E-books!</h1>
-<p>Saúde, Produtividade, Programação e Aprendizado em um só lugar!</p>
-</header>
+  <!-- TOP NAV -->
+  <header class="topbar" role="banner">
+    <div class="nav-wrap">
+      <div class="brand">
+        <img src="logo-minha.jpg" alt="Anderson" />
+        <div>
+          <h1>Anderson E-books</h1>
+          <div style="font-size:12px;color:rgba(255,255,255,0.7)">Conteúdo prático | 10 seções | 40+ e-books</div>
+        </div>
+      </div>
 
-<section id="saude-fitness">
-<h2>Saúde e Fitness</h2>
-<div class="cards">
-<div class="card">
-<img src="Imagem do WhatsApp de 2025-09-11 à(s) 13.12.49_3d2a9def.jpg" alt="20 Formas" width="200" height="150">
-<h3>30 FORMAS de Emagrecer e Definir Seu Corpo: O Guia Definitivo!</h3>
-<p>Descubra estratégias práticas e eficazes para perder gordura e conquistar o corpo que sempre quis.</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/spTSHNj" target="_blank">Comprar</a>
-</div>
-<div class="card">
-<img src="foto-treino.jpg" alt="Treino">
-<h3>Transforme Seu Corpo: Guia Essencial para Hipertrofia Máxima</h3>
-<p>Passo a passo completo para ganhar músculos de forma rápida, segura e eficiente..</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/fLavVGK"_blank">Comprar</a>
-</div>
-<div class="card">
-<img src="Imagem do WhatsApp de 2025-09-11 à(s) 12.25.10_2743f4f9.jpg" alt="Dieta">
-<h3>30 Receitas Proteicas para o Seu Cutting</h3>
-<p>Receitas deliciosas e nutritivas que ajudam você a manter a massa magra enquanto reduz gordura.</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/TnC0zoG" target="_blank">Comprar</a>
-</div>
-</div>
-</section>
+      <!-- desktop nav -->
+      <nav class="desktop" role="navigation" aria-label="Navegação principal">
+        <a href="#alimentacao">Alimentação</a>
+        <a href="#treinos">Treinos</a>
+        <a href="#produtividade">Produtividade</a>
+        <a href="#programacao">Programação</a>
+        <a href="#estudo">Estudo</a>
+        <a href="#financas">Finanças</a>
+        <a href="#saude">Saúde</a>
+        <a href="#carreira">Carreira</a>
+        <a href="#criatividade">Design</a>
+        <a href="#idiomas">Idiomas</a>
+      </nav>
 
-<section id="produtividade">
-<h2>Desenvolvimento Pessoal / Produtividade</h2>
-<div class="cards">
-<div class="card">
-<img src="Gemini_Generated_Image_l6d7bhl6d7bhl6d7.png" alt="Hábitos">
-<h3>20 Formas de Transformar Seus Hábitos e Sua Vida</h3>
-<p>Aprenda técnicas simples para criar hábitos poderosos e alcançar resultados duradouros.</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/k3okDoh" target="_blank">Comprar</a>
-</div>
-<div class="card">
-    <img src="faça uma capa de e-book BONITO, atrativa em portugues com o tema 'Técnicas de Estudo e Memorização' EM PORTUGUES e bem feito, sem nenhum erro de escrita.jpg" alt="Novo E-book">
-    <h3>Técnicas de Estudo e Memorização</h3>
-    <p>Métodos comprovados para estudar melhor, memorizar rápido e aprender de forma inteligente.</p>
-    <div class="price">R$29,90</div>
-    <a href="https://pay.kiwify.com.br/OnTdyjH" target="_blank">Comprar</a>
-</div>
+      <!-- hamburger (mobile) -->
+      <div class="hamburger" aria-hidden="true" id="hamb">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </div>
+    </div>
+  </header>
 
-<div class="card">
-<img src="Gemini_Generated_Image_s1lgbts1lgbts1lg.png" alt="Rotina">
-<h3>Domine Seu Tempo, Conquiste Seus Sonhos</h3>
-<p>Organize sua rotina, maximize sua produtividade e alcance seus objetivos com foco total.</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/I7bhlMP" target="_blank">Comprar</a>
-</div>
-</div>
-</section>
+  <!-- Mobile menu (hidden by default) -->
+  <div id="mobileMenu" style="display:none;position:fixed;left:0;right:0;top:64px;background:rgba(2,6,12,0.95);z-index:1100;padding:10px;border-bottom:1px solid rgba(255,255,255,0.03)">
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:var(--max-w);margin:0 auto">
+      <a href="#alimentacao" class="mobile-link">🍎 Alimentação & Fitness</a>
+      <a href="#treinos" class="mobile-link">🏋️ Treinos & Academia</a>
+      <a href="#produtividade" class="mobile-link">⚡ Produtividade</a>
+      <a href="#programacao" class="mobile-link">💻 Programação</a>
+      <a href="#estudo" class="mobile-link">📚 Estudo</a>
+      <a href="#financas" class="mobile-link">💰 Finanças</a>
+      <a href="#saude" class="mobile-link">🧘 Saúde</a>
+      <a href="#carreira" class="mobile-link">🎯 Carreira</a>
+      <a href="#criatividade" class="mobile-link">🎨 Criatividade</a>
+      <a href="#idiomas" class="mobile-link">🌍 Idiomas</a>
+    </div>
+  </div>
 
-<section id="programacao">
-<h2>Programação e Tecnologia</h2>
-<div class="cards">
-<div class="card">
-<img src="Gemini_Generated_Image_26f7v426f7v426f7.png" alt="HTML e CSS">
-<h3>HTML Completo: Do Iniciante ao Profissional</h3>
-<p>Aprenda a criar sites incríveis, do básico ao avançado, com HTML de forma prática e objetiva.</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/P4TYnOs" target="_blank">Comprar</a>
-</div>
-<div class="card">
-<img src="Gemini_Generated_Image_7f558z7f558z7f55.png" alt="Templates">
-<h3>CSS Completo: Do Iniciante ao Avançado</h3>
-<p>Domine a arte do design web, estilizando páginas com criatividade e profissionalismo.</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/vjxx83X" target="_blank">Comprar</a>
-</div>
-</div>
-</section>
+  <!-- HERO -->
+  <section class="hero" role="region" aria-label="Apresentação">
+    <div class="avatar" aria-hidden="true"><img src="logo-minha.jpg" alt="Anderson" style="width:100%;height:100%;object-fit:cover"></div>
+    <h2>Anderson E-books Premium</h2>
+    <p>Conteúdo prático, direto e aplicável — e-books focados em resultados reais. Clique na seção que deseja para ver títulos e comprar.</p>
+    <p>10 seções de e-books para transformar seus estudos, treinos e vida prática 💡
+Alimentação, programação, desenvolvimento pessoal e muito mais — tudo de forma prática e acessível! 🔥</p>
+  </section>
 
-<section id="educacao">
-<h2>Educação / Aprendizado</h2>
-<div class="cards">
-<div class="card">
-<img src="Gemini_Generated_Image_y6rtx3y6rtx3y6rt.png" alt="Aprendizado">
-<h3>Planos de Estudos Semanais</h3>
-<p>Estruture seu aprendizado de forma eficiente e alcance resultados consistentes todos os dias.</p>
-<div class="price">R$29,90</div>
-<a href="https://pay.kiwify.com.br/Gp3IMFX" target="_blank">Comprar</a>
-</div>
-</div>
-</section>
+  <main role="main">
+    <!-- 1) Alimentação & Fitness -->
+    <section id="alimentacao" class="section" aria-labelledby="alimentacaoTitle">
+      <div class="section-head">
+        <div class="icon" aria-hidden="true"><i class="fa-solid fa-apple-whole"></i></div>
+        <h3 id="alimentacaoTitle">Alimentação & Fitness</h3>
+        <p class="lead">Receitas hipercalóricas e proteicas, planos de bulking limpo, plano de cutting e guias de suplementação.</p>
+      </div>
 
-<footer>
-<p>📞 Precisa de ajuda? <a href="https://wa.me/5585999452500?text=Olá,%20quero%20comprar%20o%20e-book!
-" target="_blank" style="color:#0ff;">Fale comigo no WhatsApp</a></p>
-<p>© 2025 Anderson E-books. Todos os direitos reservados.</p>
-</footer>
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="receitas-hiper.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Receitas Hipercalóricas e Proteicas para Ganho de Massa</div>
+          <div class="desc">Descubra como ganhar massa muscular de forma saudável e eficiente com receitas práticas, doces e salgadas, ricas em proteínas e calorias de qualidade. Inclui informações nutricionais detalhadas, dicas de suplementação e combinações de alimentos</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/19l3t5U">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
 
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-<script>
-// Partículas neon
-particlesJS('particles-js',{
-"particles":{"number":{"value":80,"density":{"enable":true,"value_area":800}},
-"color":{"value":["#0ff","#00f","#f0f","#0f0","#ff0"]},"shape":{"type":"circle"},
-"opacity":{"value":0.8,"random":true},"size":{"value":3,"random":true},
-"line_linked":{"enable":true,"distance":150,"color":"#0ff","opacity":0.3,"width":1},
-"move":{"enable":true,"speed":3,"direction":"none","random":true,"straight":false,"out_mode":"out"}},
-"interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"grab"},"onclick":{"enable":true,"mode":"push"}},
-"modes":{"grab":{"distance":140,"line_linked":{"opacity":0.5}},"push":{"particles_nb":4}}}
-});
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="30-receitas-cutting.jpg" alt="" width="130px" height="100px"></div>
+          <div class="title">30 Receitas Proteicas para o Seu Cutting</div>
+          <div class="desc">Transforme sua fase de cutting com 30 receitas práticas, saborosas e ricas em proteínas, pensadas para queimar gordura sem perder massa muscular. Inclui opções doces e salgadas, informações nutricionais detalhadas e dicas para otimizar suas refeições </div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/TnC0zoG">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
 
-// Fade-in seções ao scroll
-const sections = document.querySelectorAll('section');
-const observer = new IntersectionObserver(entries => {
-entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); } });
-},{ threshold:0.1 });
-sections.forEach(section => observer.observe(section));
-</script>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="habitos-alimentares.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Hábitos Alimentares e Fitness para Transformação Corporal</div>
+          <div class="desc">Aprenda 20 a 30 hábitos práticos para melhorar sua alimentação e performance nos treinos, criar disciplina e manter consistência. Inclui planejamento de refeições, rotina fitness e checklist diário para acompanhar sua evolução rumo a uma transformação corporal duradoura.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/UG7rH3o">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="alimentacao-para.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Alimentação para Emagrecimento e Definição</div>
+          <div class="desc">Emagreça e defina seu corpo sem perder massa muscular com receitas práticas, cardápios semanais e estratégias de pré e pós-treino. Aprenda substituições inteligentes, controle de porções e refeições rápidas que mantêm sua energia e aceleram os resultados.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/uXUGLJ9">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2) Treinos & Academia -->
+    <section id="treinos" class="section" aria-labelledby="treinosTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-dumbbell"></i></div>
+        <h3 id="treinosTitle">Treinos & Academia</h3>
+        <p class="lead">Rotinas PPL, Upper/Lower, Rotinas de Treino e protocolos de intensidade.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="foto-treino.jpg" alt="" width="130px" height="100px"></div>
+          <div class="title">Transforme Seu Corpo: Guia Essencial para Hipertrofia Máxima</div>
+          <div class="desc">Descubra como ganhar massa muscular de forma eficiente e segura! Este guia completo ensina a montar treinos poderosos, escolher os exercícios certos para cada grupo muscular e aplicar técnicas avançadas como drop sets, supersets e treino até a falha.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/fLavVGK">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="30-maneiras.jpg" alt="" width="130px" height="100px"></div>
+          <div class="title">30 FORMAS de Emagrecer e Definir Seu Corpo: O Guia Definitivo!</div>
+          <div class="desc">Chega de dietas confusas e treinos ineficazes! Com este e-book, você vai aprender 30 estratégias práticas e comprovadas para perder gordura, acelerar seu metabolismo e definir o corpo de forma saudável.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/spTSHNj">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="montando-rotina.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Montando Sua Rotina de Treino Sozinho</div>
+          <div class="desc">Aprenda a criar treinos personalizados de forma simples e eficiente, mesmo sem ajuda de um personal trainer, Descubra como combinar exercícios para cada grupo muscular, ajustar séries, repetições e cargas de acordo com seu nível, e alcançar resultados reais.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/7b2QLpv">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="treino-casa.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Treino em Casa: Corpo Inteiro sem Academia</div>
+          <div class="desc">Transforme seu corpo sem precisar de academia! Descubra uma rotina completa para trabalhar todos os grupos musculares usando apenas peso corporal, elásticos ou objetos domésticos, Inclui todos os exercícios detalhados, passo a passo.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/lv8TRvq">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3) Desenvolvimento Pessoal / Produtividade -->
+    <section id="produtividade" class="section" aria-labelledby="prodTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3 id="prodTitle">Desenvolvimento Pessoal / Produtividade</h3>
+        <p class="lead">Hábitos, foco, técnicas de alta performance e produtividade prática.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="20-formas.png" alt="" width="130px" height="100px"></div>
+          <div class="title">20 Formas de Transformar Seus Hábitos e Sua Vida</div>
+          <div class="desc">Descubra 20 passos práticos para construir hábitos positivos, eliminar os que te atrapalham e transformar sua rotina. Um guia simples e direto para criar mudanças reais</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/RNGzUNz">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="autoconfiança.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Autoconfiança e Autoestima</div>
+          <div class="desc">Aprenda técnicas para fortalecer sua confiança, valorizar suas conquistas e se sentir seguro em qualquer situação. Um guia para desenvolver autoestima sólida e viver com mais leveza, através desse e-book</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/9H1r0ZO">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="gestao-tempo.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Domine Seu Tempo, Conquiste Seus Sonhos</div>
+          <div class="desc">Controle sua agenda, organize suas tarefas e faça mais em menos tempo. Um passo a passo prático para usar o tempo a seu favor e viver com mais equilíbrio e produtividade.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/I7bhlMP">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="tecnicas-produtividade.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Técnicas Avançadas de Produtividade</div>
+          <div class="desc">Descubra métodos para alcançar alta performance, eliminar distrações e aumentar seu foco. Um guia completo para trabalhar menos, produzir mais e atingir resultados de verdade.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/C2QLGlh">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4) Programação & Tecnologia -->
+    <section id="programacao" class="section" aria-labelledby="progTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-code"></i></div>
+        <h3 id="progTitle">Programação & Tecnologia</h3>
+        <p class="lead">front-end : projetos práticos e roadmaps completos.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="htm-completo.png" alt="" width="130px" height="100px"></div>
+          <div class="title">HTML Completo: Do Iniciante ao Profissional</div>
+          <div class="desc">Aprenda a criar sites incríveis, do básico ao avançado, com HTML de forma prática e objetiva.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/P4TYnOs">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="css-completo.png" alt="" width="130px" height="100px"></div>
+          <div class="title">CSS Completo: Do Iniciante ao Avançado</div>
+          <div class="desc">Domine a arte do design web, estilizando páginas com criatividade e profissionalismo.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/vjxx83X">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="javascript.png" alt="" width="130px" height="100px"></div>
+          <div class="title">JAVASCRIPT Completo: do Iniciante ao Profissional</div>
+          <div class="desc">Aprenda JavaScript de forma prática e completa! Do básico ao avançado, com explicações detalhadas, exemplos reais</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/RflcIJK">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="logica-algoritmos.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Lógica de Programação & Algoritmos</div>
+          <div class="desc">Domine a lógica de programação e algoritmos de forma prática e objetiva! Aprenda conceitos essenciais.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/UtCLcGp">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5) Estudo / Aprendizado -->
+    <section id="estudo" class="section" aria-labelledby="estTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-book-open"></i></div>
+        <h3 id="estTitle">Estudo / Aprendizado</h3>
+        <p class="lead">Memorização, cronogramas e métodos para aprender mais rápido.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="plano-estudo.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Planos de Estudos Semanais</div>
+          <div class="desc">Organize sua rotina de estudos com um passo a passo prático e eficiente. Este guia ensina como montar planos semanais para aprender mais em menos tempo e sem sobrecarga.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/Gp3IMFX">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="Planos-de-estudo.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Planejamento de Estudos para Concursos e Provas</div>
+          <div class="desc">Aprenda a criar um cronograma inteligente que cobre todo o conteúdo necessário. Um guia para organizar matérias, revisar com eficiência </div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/B98Y24j">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="notas-altas.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Como Tirar Notas Altas</div>
+          <div class="desc">Descubra estratégias simples para aprender melhor, revisar de forma eficiente e se sair bem em qualquer avaliação. Um guia para alcançar notas que você sempre sonhou.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/UJMxzcE">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="estudo-memorização.jpg" alt="" width="130px" height="100px"></div>
+          <div class="title">Técnicas de Estudo e Memorização</div>
+          <div class="desc">Domine os melhores métodos para fixar o que estuda e aprender de verdade. Este guia mostra técnicas para memorizar conteúdos e aumentar sua produtividade</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/OnTdyjH">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6) Finanças Pessoais -->
+    <section id="financas" class="section" aria-labelledby="finTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+        <h3 id="finTitle">Finanças Pessoais</h3>
+        <p class="lead">Controle de gastos, sair das dívidas, renda extra e investimentos simples.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="organizar-finanças.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Organize suas Finanças em 30 Dias</div>
+          <div class="desc">Descubra passo a passo como controlar seus gastos, planejar seu orçamento e alcançar estabilidade financeira em apenas um mês.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/kFVQmpR">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="sair-dividas.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Como Sair das Dívidas</div>
+          <div class="desc">Estratégias práticas para quitar dívidas, reorganizar sua vida financeira e recuperar sua tranquilidade sem sofrimento.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/E9jRXPR">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="renda-extra.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Renda Extra Online</div>
+          <div class="desc">Ideias e métodos comprovados para ganhar dinheiro pela internet, de forma simples e escalável, mesmo começando do zero.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/HxbnzS8">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="investimento.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Investimentos para Iniciantes</div>
+          <div class="desc">Guia fácil e descomplicado para aprender a investir com segurança e fazer seu dinheiro crescer no longo prazo.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/8U7tCxh">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7) Saúde Mental / Bem-Estar -->
+    <section id="saude" class="section" aria-labelledby="saudeTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-heart"></i></div>
+        <h3 id="saudeTitle">Saúde Mental / Bem-Estar</h3>
+        <p class="lead">Mindfulness, respiração, rotinas e redução de ansiedade.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="30-dias.png" alt="" width="130px" height="100px"></div>
+          <div class="title">30 Dias para uma Mente Mais Leve</div>
+          <div class="desc">Dicas e práticas diárias para reduzir o estresse, melhorar o foco e sentir mais equilíbrio mental em um mês.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/FOQ8Arm">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="ansiedade.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Controle sua Ansiedade em 10 Minutos</div>
+          <div class="desc">Técnicas rápidas e eficazes para aliviar crises de ansiedade e recuperar o bem-estar em poucos minutos.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/I75ISCY">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="rotina-mente.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Rotina Equilibrada</div>
+          <div class="desc">Descubra como montar uma rotina saudável que equilibre trabalho, estudos, lazer e descanso para mais qualidade de vida.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/hOzzNGE">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="respiração.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Guia Completo de Respiração</div>
+          <div class="desc">Aprenda exercícios de respiração para relaxar, ganhar energia e melhorar seu desempenho físico e mental.</div>
+           <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/UqiLVN0">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8) Carreira & Estudos -->
+    <section id="carreira" class="section" aria-labelledby="carTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-briefcase"></i></div>
+        <h3 id="carTitle">Carreira & Estudos</h3>
+        <p class="lead">Escolha de carreira, soft skills, planejamento e produtividade estudantil.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="carreira.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Como Escolher a Carreira Certa</div>
+          <div class="desc">Passo a passo para identificar seu propósito, alinhar com suas habilidades e decidir seu caminho profissional.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/lTIi5MX">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="comunicação.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Comunicação e Networking</div>
+          <div class="desc">Técnicas para se comunicar melhor, criar conexões poderosas e expandir suas oportunidades profissionais.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/FkgSkmb">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="plano-carreira.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Plano de Carreira 12 Meses</div>
+          <div class="desc">Estruture seu crescimento profissional em um ano, com metas claras e estratégias para atingir seus objetivos.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/RNGzUNz">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="produtividade-estudantil.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Produtividade para Estudantes</div>
+          <div class="desc">Ferramentas e métodos para estudar melhor, gerenciar seu tempo e obter mais resultados com menos esforço.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/cGhgfHI">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9) Criatividade & Design -->
+    <section id="criatividade" class="section" aria-labelledby="criTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-paintbrush"></i></div>
+        <h3 id="criTitle">Criatividade & Design</h3>
+        <p class="lead">Canva, Figma, portfólios e técnicas para vender serviços criativos.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="canva.png"" width="130px" height="100px"></div>
+          <div class="title">Domine o Canva em 30 dias</div>
+          <div class="desc">Aprenda do básico ao avançado no Canva e crie designs profissionais mesmo sem experiência prévia.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/ZxCKp62">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="figma.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Guia Prático de Figma para iniciantes</div>
+          <div class="desc">Passo a passo para dominar o Figma, criar interfaces incríveis e dar vida às suas ideias visuais.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/stx6zCl">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="portifolio.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Portfolio que Vende</div>
+          <div class="desc">Como montar um portfólio estratégico que atrai clientes e valoriza seu trabalho criativo.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/Mv317im">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="vender.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Vender Serviços Criativos</div>
+          <div class="desc">Estratégias para precificar, negociar e vender seus serviços criativos com confiança e profissionalismo.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/hdoGXEs">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10) Idiomas & Comunicação -->
+    <section id="idiomas" class="section" aria-labelledby="idiTitle">
+      <div class="section-head">
+        <div class="icon"><i class="fa-solid fa-language"></i></div>
+        <h3 id="idiTitle">Idiomas & Comunicação</h3>
+        <p class="lead">Inglês prático, frases para viagem, conversação e inglês para negócios.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="aprenda-ingles.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Aprenda Inglês em Casa</div>
+          <div class="desc">Técnicas simples para estudar inglês de forma eficiente sem sair de casa e evoluir todos os dias.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/hzhorAF">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="frases.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Frases Essenciais</div>
+          <div class="desc">As frases mais úteis para usar no dia a dia e acelerar seu aprendizado de inglês de forma prática.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/fePRsHH">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="ingles-negocios.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Inglês para Negócios</div>
+          <div class="desc">Vocabulário e expressões essenciais para reuniões, e-mails e apresentações no ambiente profissional.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/8UjQgJu">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cover"><img src="pratica-conversar.png" alt="" width="130px" height="100px"></div>
+          <div class="title">Prática de Conversação</div>
+          <div class="desc">Exercícios guiados para destravar seu inglês e ganhar confiança ao falar em situações reais.</div>
+          <div class="meta"><div class="btn-buy-wrap"><a class="btn-buy" href="https://pay.kiwify.com.br/9XBfZo5">Comprar</a></div><div class="price">R$15,99</div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Whatsapp floating -->
+  <a class="wa" href="https://wa.me/5585999452500?text=Olá,%20quero%20comprar%20seus%20e-books" target="_blank" aria-label="WhatsApp">
+    <span class="pulse" aria-hidden="true"></span>
+    <i class="fa-brands fa-whatsapp" style="color:#fff;font-size:20px"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <div style="font-weight:700;font-size:15px">Me acompanhe nas redes e tenha conteúdos exclusivos diariamente</div>
+    <div class="socials" style="margin-top:10px">
+      <!-- substitute your real usernames/links -->
+      <a href="https://www.tiktok.com/@seu_usuario" target="_blank" rel="noopener">
+        <i class="fa-brands fa-tiktok"></i> TikTok
+      </a>
+      <a href="https://www.instagram.com/seu_usuario" target="_blank" rel="noopener">
+        <i class="fa-brands fa-instagram"></i> Instagram
+      </a>
+      <a href="https://wa.me/5585999452500" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+    <div style="margin-top:10px;font-size:13px;color:rgba(255,255,255,0.6)">© 2025 Anderson E-books. Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    // particles init
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.particlesJS) {
+        particlesJS('particles-js', {
+          particles: {
+            number: { value: 60, density: { enable: true, value_area: 800 } },
+            color: { value: ['#00d4ff', '#66f', '#ff7ab6'] },
+            shape: { type: 'circle' },
+            opacity: { value: 0.7, random: true },
+            size: { value: 3, random: true },
+            line_linked: { enable: false },
+            move: { enable: true, speed: 1.2, out_mode: 'out' }
+          },
+          interactivity: {
+            events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } }
+          }
+        });
+      }
+
+      // mobile hamburger toggle
+      const hamb = document.getElementById('hamb');
+      const mobileMenu = document.getElementById('mobileMenu');
+      let mobileOpen = false;
+      hamb?.addEventListener('click', () => {
+        mobileOpen = !mobileOpen;
+        mobileMenu.style.display = mobileOpen ? 'block' : 'none';
+        hamb.classList.toggle('open', mobileOpen);
+      });
+
+      // smooth scroll for desktop & mobile links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (!href || href === '#') return;
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // close mobile menu if open
+            if (mobileOpen) { mobileMenu.style.display = 'none'; mobileOpen = false; hamb.classList.remove('open'); }
+          }
+        });
+      });
+
+      // Reveal sections and stagger cards
+      const sections = document.querySelectorAll('section.section');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            const cards = entry.target.querySelectorAll('.card');
+            cards.forEach((card, i) => setTimeout(() => card.classList.add('visible'), i * 90));
+          }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(s => io.observe(s));
+
+      // highlight active nav link
+      const navLinks = document.querySelectorAll('nav.desktop a');
+      const sectionMap = Array.from(sections).reduce((acc, s) => (acc[s.id] = s, acc), {});
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + window.innerHeight/3;
+        let currentId = null;
+        for (const sec of sections) {
+          if (sec.offsetTop <= scrollPos) currentId = sec.id;
+        }
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === ('#' + currentId)));
+      });
+
+      // keyboard access for cards (Enter to click first button)
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            const btn = card.querySelector('.btn-buy');
+            if (btn) btn.click();
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
